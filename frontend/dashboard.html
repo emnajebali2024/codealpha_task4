@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexMeet — Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="nx-bg"><div class="nx-bg-blob nb1"></div><div class="nx-bg-blob nb2"></div><div class="nx-bg-blob nb3"></div></div>
+<div class="nx-grid-lines"></div>
+<div id="toast-box"></div>
+
+<!-- NAVBAR -->
+<nav class="nx-nav">
+  <div class="nx-nav-inner">
+    <a href="dashboard.html" class="nx-brand">
+      <div class="nx-logo"><i class="fa-solid fa-tower-broadcast"></i></div>
+      <span class="brand-text-grad">NexMeet</span>
+    </a>
+    <div class="nav-right">
+      <span class="nav-avatar-circle" id="nav-avatar"></span>
+      <span class="nav-username" id="nav-username"></span>
+      <a href="#" class="logout-btn" style="color:rgba(255,255,255,0.4);font-size:1.1rem;margin-left:4px" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="dash-wrap-nx">
+
+  <!-- Hero -->
+  <div class="dash-hero">
+    <div>
+      <h1 class="hero-title">Connect with your<br><span class="brand-text-grad">team, anywhere</span></h1>
+      <p class="hero-sub">HD video calls, screen sharing, whiteboard, encrypted chat, and file sharing , all in one place.</p>
+      <div class="hero-actions mt-4">
+        <button class="nx-btn" onclick="openCreateModal()">
+          <i class="fa-solid fa-video"></i> Start a Meeting
+        </button>
+        <div class="join-bar">
+          <form id="join-room-form" style="display:flex;gap:8px;align-items:center">
+            <input id="join-code" placeholder="Enter room code..." style="background:none;border:none;outline:none;color:var(--text-1);font-family:var(--ff);font-size:0.875rem;width:160px;text-transform:uppercase" maxlength="8">
+            <button type="submit" class="nx-btn-sm">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i> Join
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs-item"><div class="hs-num">E2E</div><div class="hs-lbl">Encrypted</div></div>
+      <div class="hs-item"><div class="hs-num">HD</div><div class="hs-lbl">Video</div></div>
+      <div class="hs-item"><div class="hs-num">10+</div><div class="hs-lbl">Participants</div></div>
+    </div>
+  </div>
+
+  <!-- Feature Chips -->
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <span style="background:rgba(108,99,255,0.12);border:1px solid rgba(108,99,255,0.25);color:#A09AFF;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:600">
+      <i class="fa-solid fa-video"></i> HD Video
+    </span>
+    <span style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);color:#00D4FF;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:600">
+      <i class="fa-solid fa-display"></i> Screen Share
+    </span>
+    <span style="background:rgba(67,233,123,0.1);border:1px solid rgba(67,233,123,0.2);color:#43E97B;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:600">
+      <i class="fa-solid fa-lock"></i> AES Encrypted
+    </span>
+    <span style="background:rgba(255,107,157,0.1);border:1px solid rgba(255,107,157,0.2);color:#FF6B9D;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:600">
+      <i class="fa-solid fa-pen-nib"></i> Whiteboard
+    </span>
+    <span style="background:rgba(247,151,30,0.1);border:1px solid rgba(247,151,30,0.2);color:#F7971E;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:600">
+      <i class="fa-solid fa-file-arrow-up"></i> File Sharing
+    </span>
+  </div>
+
+  <!-- Public Rooms -->
+  <div class="section-label">
+    <i class="fa-solid fa-satellite-dish" style="margin-right:6px"></i>
+    Available Rooms
+  </div>
+  <div class="row" id="rooms-grid"></div>
+</div>
+
+<!-- Create Room Modal -->
+<div class="modal-overlay-nx" id="create-modal" style="display:none" onclick="if(event.target===this)closeCreateModal()">
+  <div class="modal-box-nx">
+    <div class="modal-head-nx">
+      <h4><i class="fa-solid fa-video" style="color:var(--purple);margin-right:8px"></i>Create Meeting Room</h4>
+      <button class="modal-close-nx" onclick="closeCreateModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="create-room-form">
+      <div class="nx-fg">
+        <label class="nx-label">Room Name</label>
+        <input id="cr-name" class="nx-input" type="text" placeholder="e.g. Weekly Standup" required>
+      </div>
+      <div class="nx-fg">
+        <label class="nx-label">Description (optional)</label>
+        <input id="cr-desc" class="nx-input" type="text" placeholder="What's this meeting about?">
+      </div>
+      <div class="nx-fg">
+        <label class="nx-label">Room Type</label>
+        <select id="cr-type" class="nx-select">
+          <option value="video">Video Conference</option>
+          <option value="audio">Audio Only</option>
+          <option value="collaboration">Collaboration Session</option>
+        </select>
+      </div>
+      <button type="submit" id="cr-btn" class="nx-btn w-100 justify-content-center" style="padding:13px;border-radius:12px">
+        <i class="fa-solid fa-video"></i> Create Room
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
